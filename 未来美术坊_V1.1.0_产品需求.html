@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未来美术坊 V1.1.0 — 产品需求</title>
+<style>
+  :root {
+    --green: #16A34A;
+    --green-dark: #15803D;
+    --green-light: #F0FDF4;
+    --green-border: #BBF7D0;
+    --gray-bg: #F5F5F5;
+    --white: #FFFFFF;
+    --text: #1C1C1E;
+    --text-secondary: #6B7280;
+    --border: #E5E7EB;
+    --shadow: 0 1px 3px rgba(0,0,0,.06);
+    --radius: 10px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--gray-bg); color: var(--text); font-size: 14px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #16A34A 0%, #22C55E 100%);
+    color: #FFF; padding: 36px 32px;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; letter-spacing: -.3px; }
+  .header .meta { margin-top: 6px; font-size: 14px; opacity: .85; display:flex; gap:18px; flex-wrap:wrap; }
+
+  /* ── Container ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 32px; }
+  .section-label {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: var(--green-dark); text-transform: uppercase; margin-bottom: 12px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 28px 32px; border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--green); border-radius: 0 3px 3px 0;
+  }
+  .card h2 {
+    font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px;
+  }
+  .card .subtitle {
+    font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;
+  }
+
+  /* ── Row layout for complex cards ── */
+  .card-row { display: flex; gap: 28px; flex-wrap: wrap; }
+  .card-col { flex: 1; min-width: 220px; }
+
+  /* ── Key points list ── */
+  .points { list-style: none; padding: 0; margin: 0; }
+  .points li {
+    position: relative; padding-left: 18px; margin-bottom: 8px;
+    font-size: 14px; color: var(--text); line-height: 1.55;
+  }
+  .points li::before {
+    content: ''; position: absolute; left: 0; top: 7px;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+  }
+  .points li .dim { color: var(--text-secondary); font-size: 13px; }
+
+  /* ── Flow ── */
+  .flow {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 0; font-size: 13px; font-weight: 600;
+  }
+  .flow-node {
+    background: var(--green-light); color: var(--green-dark);
+    padding: 5px 14px; border-radius: 6px; border: 1px solid var(--green-border);
+    white-space: nowrap;
+  }
+  .flow-arrow { color: var(--text-secondary); font-size: 16px; }
+  .flow-node.warn { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+  .flow-node.alt { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+
+  /* ── Inline tags ── */
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: .3px; margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag-new { background: #DCFCE7; color: #166534; }
+  .tag-fix { background: #EFF6FF; color: #1E40AF; }
+  .tag-p0  { background: #FEF2F2; color: #991B1B; }
+
+  /* ── State badges ── */
+  .state-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .state {
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    background: #F3F4F6; color: #6B7280;
+  }
+  .state.ok     { background: #DCFCE7; color: #166534; }
+  .state.empty  { background: #F3F4F6; color: #9CA3AF; }
+  .state.err    { background: #FEF2F2; color: #991B1B; }
+  .state.load   { background: #FEF3C7; color: #92400E; }
+
+  /* ── Constraints highlight ── */
+  .constraint {
+    background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 7px;
+    padding: 10px 16px; margin-top: 12px; font-size: 13px; color: #9A3412;
+  }
+  .constraint strong { color: #C2410C; }
+
+  /* ── Table (compact) ── */
+  table { width:100%; border-collapse:collapse; margin-top:8px; font-size:13px; }
+  th { background:var(--green-light); color:var(--green-dark); font-weight:600; padding:8px 10px; text-align:left; border:1px solid var(--green-border); }
+  td { padding:8px 10px; border:1px solid var(--border); vertical-align:top; }
+  tr:nth-child(even) td { background:#FAFAFA; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align:center; padding:28px; color:#9CA3AF; font-size:12px; margin-top:20px;
+  }
+
+  /* ── Responsive ── */
+  @media(max-width:600px) {
+    .card { padding: 20px; }
+    .card-row { flex-direction: column; gap: 16px; }
+    .header { padding: 24px 20px; }
+    .header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>未来美术坊 V1.1.0</h1>
+  <div class="meta">
+    <span>第二期：4月底 — 5月上旬</span>
+    <span>C 端 + 管理端</span>
+    <span>P0 全线需求</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== 1. 产品架构总览 ===== -->
+  <div class="section">
+    <div class="section-label">01 / 产品架构</div>
+    <div class="card">
+      <h2>整体架构与数据流</h2>
+      <div class="subtitle">C端（小程序）+ 管理端（运营后台），两端通过后台服务联动</div>
+      <div class="card-row">
+        <div class="card-col">
+          <strong style="font-size:14px;color:var(--green-dark);">小程序 C 端</strong>
+          <ul class="points" style="margin-top:8px;">
+            <li>首页：数据看板 / 活动入口 / 简介&amp;申请入口 / 美育故事</li>
+            <li>活动页：活动列表 → 详情 → 报名 / 打卡</li>
+            <li>动态页：日常动态 + 活动打卡（Tag关联）</li>
+            <li>个人主页、消息通知、发布器</li>
+          </ul>
+        </div>
+        <div class="card-col">
+          <strong style="font-size:14px;color:var(--green-dark);">管理端</strong>
+          <ul class="points" style="margin-top:8px;">
+            <li>基础信息 → 首页信息展示（三组数据录入）</li>
+            <li>活动管理 → 活动 / 报名 / Banner / 作品 / 二维码</li>
+            <li>用户信息 → 标签配置 / 打卡导出 / 视频与评论隔离</li>
+            <li>基础配置 → Tag 配置（活动 + 动态汇流）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow" style="margin-top:14px;">
+        <span class="flow-node">管理端录入</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node alt">后台服务</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node">小程序接口拉取</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node">C 端渲染</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. 首页 ===== -->
+  <div class="section">
+    <div class="section-label">02 / C端 · 首页</div>
+
+    <!-- 2.1 数据看板 -->
+    <div class="card" style="margin-bottom:16px;">
+      <h2>数据看板 <span class="tag tag-new">新增</span></h2>
+      <div class="subtitle">首页顶部展示三组实时数据，管理端录入 → 后台存储 → 小程序每次 onShow 拉取</div>
+      <div class="card-row">
+        <div class="card-col">
+          <ul class="points">
+            <li><strong>入驻学校</strong> — XX 所</li>
+            <li><strong>美育课程</strong> — XX 节</li>
+            <li><strong>受益学生</strong> — XX 位</li>
+          </ul>
+        </div>
+        <div class="card-col">
+          <div class="state-row">
+            <span class="state load">加载中：骨架屏 / 「---」占位</span>
+            <span class="state ok">正常：展示数值 + 单位</span>
+            <span class="state err">异常：兜底「---」+ 静默重试</span>
+          </div>
+          <div class="constraint">
+            <strong>约束：</strong>数据仅由管理端录入，C端不可编辑；空态不得留白
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.2 简介 & 申请 -->
+    <div class="card" style="margin-bottom:16px;">
+      <h2>美术坊简介 · 立即申请 <span class="tag tag-new">新增</span></h2>
+      <div class="subtitle">首页两个固定入口，点击跳转对应静态页</div>
+      <div class="card-row">
+        <div class="card-col">
+          <ul class="points">
+            <li><strong>简介页</strong>：未来调色盘计划介绍、物资支持、课程研发、师资培训、活动拓展 — 纯静态图文</li>
+            <li><strong>申请页</strong>：学校条件要求、师资要求、校长承诺、底部微信扫码组件</li>
+          </ul>
+        </div>
+        <div class="card-col">
+          <div class="constraint">
+            <strong>约束：</strong>入口文案与图标前端写死，不走管理端配置；两个页面均为静态内容，更新需发版
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.3 活动入口 -->
+    <div class="card">
+      <h2>首页活动入口 <span class="tag tag-new">新增</span></h2>
+      <div class="subtitle">「热门活动」区域 + 「全部活动 &gt;」按钮，活动卡片使用赛事合集页样式</div>
+      <ul class="points">
+        <li>活动卡片 <strong>整张可点击</strong>（非仅按钮），进入活动详情页</li>
+        <li>「全部活动 &gt;」跳转至活动列表页（活动中 / 已结束两 Tab）</li>
+        <li>无活动时展示「活动敬请期待」占位文案 + 占位按钮，<strong>不出现空白</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 3. 活动页 ===== -->
+  <div class="section">
+    <div class="section-label">03 / C端 · 活动页</div>
+    <div class="card">
+      <h2>活动页 <span class="tag tag-new">新增</span></h2>
+      <div class="subtitle">整体复刻「未来教室」活动页，仅做样式微调 + 字数约束调整</div>
+      <div class="card-row">
+        <div class="card-col">
+          <ul class="points">
+            <li><strong>活动报名</strong> — 用户报名参与活动</li>
+            <li><strong>分享活动</strong> — 分享至微信聊天 / 朋友圈</li>
+            <li><strong>过程打卡</strong> — 打卡时写入 活动ID + TagID</li>
+          </ul>
+        </div>
+        <div class="card-col">
+          <div class="state-row">
+            <span class="state ok">活动中 →「去参加」</span>
+            <span class="state empty">已结束 →「去看看」</span>
+            <span class="state empty">全空 →「敬请期待」</span>
+          </div>
+          <div class="constraint">
+            <strong>与未来教室差异：</strong>① 整卡可点击 ② 赛事合集页样式 ③ 空态占位文案<br>
+            <strong>约束：</strong>活动名称 4–14 字，超过截断
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4. 美育故事 ===== -->
+  <div class="section">
+    <div class="section-label">04 / C端 · 美育故事</div>
+    <div class="card">
+      <h2>美育故事 <span class="tag tag-new">新增</span></h2>
+      <div class="subtitle">首页底部图片组展示</div>
+      <ul class="points">
+        <li>使用 swiper 组件，<strong>左右滑动</strong>查看</li>
+        <li>autoplay = <strong>false</strong>（无自动轮播）</li>
+        <li>点击事件<strong>不绑定 navigateTo</strong>（无跳转）</li>
+        <li>图片和文案前端维护</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 5. 遗留修复 ===== -->
+  <div class="section">
+    <div class="section-label">05 / C端 · 第一期遗留修复</div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>动态缓存逻辑修复 <span class="tag tag-fix">修复</span></h2>
+      <div class="subtitle">问题：管理端已删除 / 审核不通过的内容，消息通知仍有缓存，用户点击仍可进入</div>
+      <div class="flow" style="margin:14px 0;">
+        <span class="flow-node">点击通知</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node alt">校验内容状态</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node" style="background:#DCFCE7;">存在且可见 → 进入详情</span>
+      </div>
+      <div class="flow" style="margin-bottom:14px;">
+        <span class="flow-node">点击通知</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node warn">已删除 / 不通过</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node warn">「动态被删除啦」/ 「审核不通过」提示页</span>
+      </div>
+      <div class="card-row">
+        <div class="card-col">
+          <ul class="points">
+            <li>内容已删除 → 提示页「动态被删除啦，去看看其他动态吧」+ 再试一次按钮</li>
+            <li>审核不通过 → 提示页「动态审核不通过......」</li>
+          </ul>
+        </div>
+        <div class="card-col">
+          <ul class="points">
+            <li>消息列表同步清除（删除）或标记灰态不可点击（审核不通过）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>整体视觉刷新 <span class="tag tag-fix">修复</span></h2>
+      <div class="subtitle">以 Figma 设计稿为准，统一 Color Tokens (Light Mode)</div>
+      <ul class="points">
+        <li><strong>重点页面：</strong>首页、动态、简介页、申请页、发布器</li>
+        <li><strong>子页面：</strong>个人主页、消息通知、活动相关子页面</li>
+        <li><strong>全局元素：</strong>Tab 图标、美术坊 Logo</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 6. 管理端 ===== -->
+  <div class="section">
+    <div class="section-label">06 / 管理端</div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>首页信息展示 <span class="tag tag-new">新增</span></h2>
+      <div class="subtitle">路径：未来美术坊 → 基础信息 → 首页信息展示</div>
+      <ul class="points">
+        <li>管理员录入三项数值：入驻学校数、美育课节数、受益学生数</li>
+        <li>表单布局参考 Mgplat 可视化布局系统</li>
+        <li>提交后推送至后台服务，C端实时拉取生效</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>活动管理 <span class="tag tag-new">新增</span></h2>
+      <div class="subtitle">整体照搬未来教室活动管理，差异点如下</div>
+      <table>
+        <tr><th style="width:140px;">差异项</th><th>说明</th></tr>
+        <tr><td>活动名称</td><td>4–14 字，超过截断（管理端 + C端双重约束）</td></tr>
+        <tr><td>Banner 图尺寸</td><td>678 × 284 px（与未来教室格式不同）</td></tr>
+        <tr><td>子模块</td><td>活动信息 / 报名表配置 / Banner配置 / 报名信息 / 作品信息 / 队伍获奖 / 直播视频 / 二维码管理</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>用户信息模块修复 <span class="tag tag-fix">修复</span></h2>
+      <table>
+        <tr><th style="width:180px;">修复项</th><th>说明</th></tr>
+        <tr><td>用户标签 / 类型配置</td><td>管理员可增删改，下发至后台服务</td></tr>
+        <tr><td>用户动态打卡导出</td><td>导出 Excel 同步输出动态 Tag 名称字段</td></tr>
+        <tr><td>视频信息表 / 评论列表</td><td>仅展示美术坊数据，过滤未来教室数据</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== 7. Tag 汇流 ===== -->
+  <div class="section">
+    <div class="section-label">07 / Tag 配置与汇流</div>
+    <div class="card">
+      <h2>Tag 类型扩展与汇流 <span class="tag tag-new">新增</span></h2>
+      <div class="subtitle">路径：未来美术坊 → 基础配置 → Tag 配置</div>
+
+      <div class="card-row" style="margin-bottom:16px;">
+        <div class="card-col">
+          <strong style="font-size:14px;color:var(--green-dark);">两种 Tag 类型</strong>
+          <table style="margin-top:6px;">
+            <tr><th>类型</th><th>来源</th><th>权限</th></tr>
+            <tr><td>动态 Tag</td><td>管理员手动创建</td><td>增删改 + 调权重</td></tr>
+            <tr><td>活动 Tag</td><td>创建活动时自动生成</td><td>仅调权重</td></tr>
+          </table>
+        </div>
+        <div class="card-col">
+          <strong style="font-size:14px;color:var(--green-dark);">发布关联规则</strong>
+          <ul class="points" style="margin-top:6px;">
+            <li>日常动态 → 写入 Tag ID</li>
+            <li>活动打卡 → 写入 活动 ID + Tag ID</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="constraint">
+        <strong>关键约束：</strong><br>
+        · Tag 名称 4–14 字，超过截断 &nbsp;
+        · 权重 = 发布器中 Tag 呈现顺序（倒序）&nbsp;
+        · 活动删除/失效 → 不修改 Tag 状态，由活动状态控制展示，Tag 数据保留用于历史查询<br>
+        · Tag 配置页新增「活动 ID」查询项 + 类型筛选
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 8. 全局约束速查 ===== -->
+  <div class="section">
+    <div class="section-label">08 / 全局约束速查</div>
+    <div class="card">
+      <table>
+        <tr><th style="width:180px;">约束项</th><th>说明</th></tr>
+        <tr><td>活动名称 / Tag 名称</td><td>4–14 字，超过截断（前端 + 管理端）</td></tr>
+        <tr><td>活动 Banner 尺寸</td><td>678 × 284 px</td></tr>
+        <tr><td>数据隔离</td><td>管理端视频/评论表仅展示美术坊数据</td></tr>
+        <tr><td>静态页面</td><td>简介页、申请页为前端静态内容，更新需发版</td></tr>
+        <tr><td>Figma 基准</td><td>视觉刷新以 Figma 设计稿 Color Tokens (Light Mode) 为准</td></tr>
+        <tr><td>活动复刻策略</td><td>活动页整体照搬未来教室，差异见 §03 / §06</td></tr>
+        <tr><td>发布器</td><td>本期视觉刷新新增范围，Tag 选择关联活动 ID</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  未来美术坊 V1.1.0 &nbsp;·&nbsp; 第二期 &nbsp;·&nbsp; 2026.04 – 2026.05
+</div>
+
+</body>
+</html>

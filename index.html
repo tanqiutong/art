@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未来美术坊 - 产品项目文档</title>
+<style>
+  :root {
+    --primary: #5B4FCF;
+    --primary-light: #7C6FF7;
+    --primary-dark: #3F34A8;
+    --accent: #F27A4B;
+    --accent-light: #FF9B6F;
+    --bg: #FAF8FC;
+    --bg-card: #FFFFFF;
+    --text: #2C2C3A;
+    --text-secondary: #6B6B7B;
+    --text-muted: #9494A5;
+    --border: #E8E6F0;
+    --shadow: 0 2px 12px rgba(91,79,207,0.06);
+    --shadow-lg: 0 8px 32px rgba(91,79,207,0.10);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --sidebar-w: 260px;
+    --header-h: 60px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: linear-gradient(180deg, #3F34A8 0%, #5B4FCF 60%, #7C6FF7 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 2px 0 20px rgba(63,52,168,0.12);
+  }
+
+  .sidebar-header {
+    padding: 28px 24px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .sidebar-header .logo-icon {
+    width: 42px; height: 42px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  .sidebar-header h2 {
+    font-size: 18px; font-weight: 700; letter-spacing: 0.5px;
+  }
+  .sidebar-header .subtitle {
+    font-size: 12px; opacity: 0.65; margin-top: 4px;
+  }
+
+  .sidebar-nav {
+    padding: 16px 12px;
+    flex: 1;
+  }
+  .sidebar-nav a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    color: rgba(255,255,255,0.72);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+    margin-bottom: 2px;
+  }
+  .sidebar-nav a:hover,
+  .sidebar-nav a.active {
+    background: rgba(255,255,255,0.10);
+    color: #fff;
+  }
+  .sidebar-nav a .nav-num {
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .sidebar-nav a:hover .nav-num,
+  .sidebar-nav a.active .nav-num {
+    background: var(--accent);
+  }
+  .sidebar-nav .nav-sub {
+    padding-left: 38px;
+    font-size: 13px;
+  }
+
+  .sidebar-footer {
+    padding: 16px 24px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    font-size: 11px;
+    opacity: 0.5;
+  }
+
+  /* Main */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #EEECFB 0%, #F8F6FE 40%, #FFF5F0 100%);
+    padding: 48px 56px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero .badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-size: 36px; font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .hero .tagline {
+    font-size: 17px; color: var(--text-secondary);
+    max-width: 680px;
+    line-height: 1.7;
+  }
+  .hero .meta-row {
+    display: flex; gap: 28px; margin-top: 20px;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .hero .meta-row span { display: flex; align-items: center; gap: 6px; }
+
+  /* Content area */
+  .content { padding: 32px 56px 80px; }
+
+  section { margin-bottom: 48px; }
+
+  .section-title {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-title .sec-num {
+    width: 36px; height: 36px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title h2 {
+    font-size: 24px; font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .sub-title {
+    font-size: 19px; font-weight: 700;
+    color: var(--text);
+    margin: 28px 0 14px;
+    padding-left: 14px;
+    border-left: 3px solid var(--primary-light);
+  }
+  .sub-sub-title {
+    font-size: 16px; font-weight: 600;
+    color: var(--primary-dark);
+    margin: 20px 0 10px;
+  }
+
+  p { margin-bottom: 14px; color: var(--text-secondary); }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card.accent-left {
+    border-left: 4px solid var(--accent);
+  }
+  .card.primary-left {
+    border-left: 4px solid var(--primary-light);
+  }
+
+  /* Feature card */
+  .feature-block {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .feature-block .fb-header {
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #F8F6FE, #F0EEFB);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .feature-block .fb-header .fb-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    color: #fff;
+  }
+  .fb-icon.a { background: #5B4FCF; }
+  .fb-icon.b { background: #F27A4B; }
+  .fb-icon.c { background: #3EB489; }
+  .fb-icon.d { background: #E85D75; }
+  .fb-icon.e { background: #4A9DF8; }
+  .feature-block .fb-header h4 {
+    font-size: 16px; font-weight: 700; color: var(--primary-dark);
+  }
+  .feature-block .fb-header .fb-tag {
+    font-size: 12px; color: var(--text-muted);
+    background: #fff;
+    padding: 2px 10px; border-radius: 12px;
+  }
+  .feature-block .fb-body {
+    padding: 20px 24px;
+  }
+  .feature-block .fb-body p {
+    margin-bottom: 10px; font-size: 14px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  thead { background: #F4F2FB; }
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--primary-dark);
+    font-size: 13px;
+    letter-spacing: 0.3px;
+  }
+  td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  tbody tr:hover { background: #FAF9FD; }
+
+  /* Highlight box */
+  .highlight-box {
+    background: linear-gradient(135deg, #F8F6FE, #F0ECFB);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin: 18px 0;
+    border: 1px solid #DDD8F2;
+  }
+  .highlight-box p { margin-bottom: 6px; color: var(--primary-dark); }
+
+  .quote-box {
+    background: #FFFAF5;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Priority grid */
+  .priority-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .priority-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .priority-card .phase-badge {
+    position: absolute;
+    top: 12px; right: 14px;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 12px; border-radius: 14px;
+    color: #fff;
+  }
+  .phase-badge.p1 { background: #5B4FCF; }
+  .phase-badge.p2 { background: #F27A4B; }
+  .phase-badge.p3 { background: #3EB489; }
+  .priority-card h4 {
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 8px;
+    padding-right: 50px;
+  }
+  .priority-card ul {
+    list-style: none;
+    font-size: 13px; color: var(--text-secondary);
+  }
+  .priority-card ul li {
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .priority-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 11px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--primary-light);
+  }
+
+  /* Principles */
+  .principle-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .principle-item {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .principle-item .p-label {
+    font-weight: 700; font-size: 15px;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .principle-item .p-desc {
+    font-size: 13px; color: var(--text-secondary);
+  }
+
+  /* Pain points */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .pain-card {
+    background: var(--bg-card);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .pain-card .pain-id {
+    font-size: 11px; font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .pain-card .pain-title {
+    font-weight: 600; font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .pain-card .pain-desc {
+    font-size: 12px; color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .pain-card .pain-source {
+    font-size: 11px; color: var(--primary-light);
+  }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .hero { padding: 32px 24px; }
+    .content { padding: 24px; }
+    .hero h1 { font-size: 26px; }
+  }
+
+  /* Scrollbar */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+  /* Active nav highlight via Intersection Observer */
+  .toc-link { transition: all 0.2s; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SIDEBAR ==================== -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-icon">🎨</div>
+    <h2>未来美术坊</h2>
+    <div class="subtitle">产品项目文档 v1.0</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#sec1" class="toc-link"><span class="nav-num">1</span> 产品介绍</a>
+    <a href="#sec2" class="toc-link"><span class="nav-num">2</span> 用户分析</a>
+    <a href="#sec3" class="toc-link"><span class="nav-num">3</span> 用户故事</a>
+    <a href="#sec4" class="toc-link"><span class="nav-num">4</span> 产品设计原则</a>
+    <a href="#sec5" class="toc-link"><span class="nav-num">5</span> 产品功能</a>
+    <a href="#sec5a" class="toc-link nav-sub">动态：美育教师圈</a>
+    <a href="#sec5b" class="toc-link nav-sub">申请：调色盘百宝箱</a>
+    <a href="#sec5c" class="toc-link nav-sub">活动：美育成长营</a>
+    <a href="#sec5d" class="toc-link nav-sub">画廊：星光画廊</a>
+    <a href="#sec5e" class="toc-link nav-sub">课堂：AI美育助手</a>
+    <a href="#sec6" class="toc-link"><span class="nav-num">6</span> 产品优先级</a>
+    <a href="#sec7" class="toc-link"><span class="nav-num">7</span> 例期产品需求文档</a>
+    <a href="#sec8" class="toc-link"><span class="nav-num">8</span> 竞品分析</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    腾讯成长守护 · 美育产品组
+  </div>
+</aside>
+
+<!-- ==================== MAIN ==================== -->
+<main class="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="badge">PRODUCT PLAN</div>
+    <h1>未来美术坊 · 产品项目文档</h1>
+    <p class="tagline">
+      数字化美育共创与交流平台 &mdash; 以科技为引擎，推动美育资源均衡，赋能教师成长，助力青少年美育发展。
+    </p>
+    <div class="meta-row">
+      <span>📄 文档类型：产品策划方案</span>
+      <span>🏢 所属团队：腾讯成长守护</span>
+      <span>📅 更新：2026年7月</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- ====== 1. 产品介绍 ====== -->
+    <section id="sec1">
+      <div class="section-title">
+        <div class="sec-num">1</div>
+        <h2>产品介绍</h2>
+      </div>
+
+      <div class="card accent-left">
+        <p style="font-size:16px;line-height:1.9;">
+          <strong>《未来美术坊》</strong>是腾讯成长守护推出的数字化美育共创与交流平台，平台面向广大美育教师及艺术爱好者，以科技为引擎，推动美育资源均衡，赋能教师成长，助力青少年美育发展。
+        </p>
+      </div>
+
+      <div class="quote-box">
+        让每一位乡村美术老师不再孤军奋战，让每一个乡村孩子的画作被看见。
+      </div>
+
+      <div class="highlight-box">
+        <p style="font-size:15px;font-weight:600;margin-bottom:10px;">产品定位公式</p>
+        <p style="font-size:15px;"><strong>未来美术坊</strong> = 美育教师的专属成长社区 + AI教学助手 + 学生作品展示舞台</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ====== 2. 用户分析 ====== -->
+    <section id="sec2">
+      <div class="section-title">
+        <div class="sec-num">2</div>
+        <h2>用户分析</h2>
+      </div>
+
+      <h3 class="sub-title">乡村美术老师用户画像与核心痛点</h3>
+
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-id">P1</div>
+          <div class="pain-title">非专业出身，不知道怎么上美术课</div>
+          <div class="pain-desc">初期只能截屏临摹，不会设计课程</div>
+          <div class="pain-source">来源：缪微微</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-id">P2</div>
+          <div class="pain-title">孤军奋战，缺少同行交流</div>
+          <div class="pain-desc">乡村美术老师分散在各地，没有交流渠道</div>
+          <div class="pain-source">来源：所有老师</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-id">P3</div>
+          <div class="pain-title">渴望培训但机会稀缺</div>
+          <div class="pain-desc">线下培训名额有限，每次培训完就断联</div>
+          <div class="pain-source">来源：缪微微</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-id">P4</div>
+          <div class="pain-title">缺乏在地化教学素材</div>
+          <div class="pain-desc">教材脱离乡村实际，不知如何用身边素材教学</div>
+          <div class="pain-source">来源：缪微微</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-id">P5</div>
+          <div class="pain-title">学生作品缺少展示平台</div>
+          <div class="pain-desc">孩子渴望被看见，但展示机会极少</div>
+          <div class="pain-source">来源：左改锋</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-id">P6</div>
+          <div class="pain-title">画材资源匮乏</div>
+          <div class="pain-desc">经费紧张，孩子连画纸都不够</div>
+          <div class="pain-source">来源：缪微微</div>
+        </div>
+        <div class="pain-card">
+          <div class="pain-id">P7</div>
+          <div class="pain-title">不知如何关注特殊孩子</div>
+          <div class="pain-desc">留守儿童、特殊儿童的心理需求难以回应</div>
+          <div class="pain-source">来源：所有故事</div>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ====== 3. 用户故事 ====== -->
+    <section id="sec3">
+      <div class="section-title">
+        <div class="sec-num">3</div>
+        <h2>用户故事</h2>
+      </div>
+
+      <div class="card primary-left">
+        <p style="font-size:15px;">
+          <strong>未来调色盘计划项目资料</strong> &mdash; 来源于一线乡村美术教师的真实访谈与调研，涵盖缪微微、左改锋等多位典型用户画像，为产品功能设计提供了扎实的用户洞察基础。
+        </p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ====== 4. 产品设计原则 ====== -->
+    <section id="sec4">
+      <div class="section-title">
+        <div class="sec-num">4</div>
+        <h2>产品设计原则</h2>
+      </div>
+
+      <div class="principle-row">
+        <div class="principle-item">
+          <div class="p-label">极简操作</div>
+          <div class="p-desc">用户是乡村老师，可能不擅长复杂App → 拍照上传一步完成，操作不超过3步。</div>
+        </div>
+        <div class="principle-item">
+          <div class="p-label">轻量低频</div>
+          <div class="p-desc">老师日常教学任务重 → 每周10分钟能获得价值，不强求每天打开。</div>
+        </div>
+        <div class="principle-item">
+          <div class="p-label">在地化优先</div>
+          <div class="p-desc">所有故事都在用家乡素材 → 教案/创作/展示都要突出地方特色和民族文化。</div>
+        </div>
+        <div class="principle-item">
+          <div class="p-label">温暖人文调性</div>
+          <div class="p-desc">美育本身是温暖的事 → 产品语言、视觉、交互都要像一位温柔的同行者。</div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 24px;">
+        <p style="font-weight:700;font-size:14px;margin-bottom:10px;">解决三个核心问题：</p>
+        <p>上课不再没方向（教案库 + AI助手）</p>
+        <p>成长不再一个人（教师社区）</p>
+        <p>孩子不再没舞台（作品画廊）</p>
+        <p style="margin-top:8px;font-size:13px;color:var(--text-secondary);">功能设计从老师们的真实困境出发，用腾讯的技术能力做温柔赋能。</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ====== 5. 产品功能 ====== -->
+    <section id="sec5">
+      <div class="section-title">
+        <div class="sec-num">5</div>
+        <h2>产品功能</h2>
+      </div>
+
+      <!-- 5a 动态 -->
+      <div class="feature-block" id="sec5a">
+        <div class="fb-header">
+          <div class="fb-icon a">💬</div>
+          <h4>动态：「美育教师圈」</h4>
+          <span class="fb-tag">解决"孤军奋战"</span>
+        </div>
+        <div class="fb-body">
+          <p><strong>核心场景：</strong>每位老师都在独自摸索，培训完就断联。</p>
+          <p><strong>聚合破壁：</strong>打破地域、空间限制，打破资源壁垒。</p>
+          <table>
+            <thead><tr><th>功能</th><th>具体设计</th></tr></thead>
+            <tbody>
+              <tr><td>动态分享</td><td>老师发帖分享教学困惑/心得</td></tr>
+              <tr><td>教学日记</td><td>老师记录课堂故事，形成可传播的美育叙事</td></tr>
+              <tr><td>跨地域互助</td><td>打破地域、空间限制</td></tr>
+              <tr><td>名师连线</td><td>定期邀请专业美术教育者做分享/示范/交流</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px;"><strong>关联「个人/校园美育主页」</strong> &mdash; 连接关键人推动美育发展：</p>
+          <table>
+            <thead><tr><th>功能</th><th>具体设计</th></tr></thead>
+            <tbody>
+              <tr><td>学校美育主页</td><td>自动生成本校美育开展情况：课程数、参与学生数、作品数、学生变化记录；向上汇报美育成果</td></tr>
+              <tr><td>教师个人主页</td><td>记录老师的培训历程、教学成果，为后续职称/评优，成为美育KOL提供支撑和连接渠道</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5b 申请 -->
+      <div class="feature-block" id="sec5b">
+        <div class="fb-header">
+          <div class="fb-icon b">📦</div>
+          <h4>申请：「调色盘百宝箱」</h4>
+          <span class="fb-tag">解决"资源匮乏"</span>
+        </div>
+        <div class="fb-body">
+          <table>
+            <thead><tr><th>功能</th><th>具体设计</th></tr></thead>
+            <tbody>
+              <tr><td>物资申请入口</td><td>对接公益项目（未来调色盘计划、麦田彩虹口袋等），一键申请画材物资</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5c 活动 -->
+      <div class="feature-block" id="sec5c">
+        <div class="fb-header">
+          <div class="fb-icon c">🏆</div>
+          <h4>活动：「美育成长营」</h4>
+          <span class="fb-tag">以赛代练，动手实践</span>
+        </div>
+        <div class="fb-body">
+          <p><strong>核心理念：</strong>学一千道一万不如动手实践。</p>
+          <table>
+            <thead><tr><th>功能</th><th>具体设计</th></tr></thead>
+            <tbody>
+              <tr><td>活动打卡</td><td>日常活动打卡心得</td></tr>
+              <tr><td>赛事作品</td><td>重磅赛事提交作品，获得电子证书</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5d 画廊 -->
+      <div class="feature-block" id="sec5d">
+        <div class="fb-header">
+          <div class="fb-icon d">✨</div>
+          <h4>画廊：「星光画廊」</h4>
+          <span class="fb-tag">解决"孩子的作品被更有感染力地看见"</span>
+        </div>
+        <div class="fb-body">
+          <p><strong>核心场景：</strong>让画动起来，更具有交互感的呈现画作内容。</p>
+          <table>
+            <thead><tr><th>功能</th><th>具体设计</th></tr></thead>
+            <tbody>
+              <tr><td>星光画廊</td><td>AI让画作动起来，图生视频</td></tr>
+              <tr><td>优秀作品</td><td>"最有故事的画"，金银铜鹅伴奖呈现</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5e 课堂 -->
+      <div class="feature-block" id="sec5e">
+        <div class="fb-header">
+          <div class="fb-icon e">🤖</div>
+          <h4>课堂：「AI美育助手」+「灵感课堂」</h4>
+          <span class="fb-tag">解决"力不从心、不知道怎么上课"</span>
+        </div>
+        <div class="fb-body">
+          <p><strong>核心场景：</strong>缪微微"不懂评价作业"，老师不知如何回应孩子画作中的信号。</p>
+          <table>
+            <thead><tr><th>功能</th><th>具体设计</th></tr></thead>
+            <tbody>
+              <tr><td>AI教案生成</td><td>老师输入"我在云南茶山旁的小学，学生三年级"，AI自动生成适配的教案+课堂流程</td></tr>
+              <tr><td>一键备课包</td><td>每个教案含：教学PPT+示范步骤图+学生创作参考+评价引导语，可直接下载使用。应季教案（春天画油菜花、秋天画丰收）</td></tr>
+              <tr><td>AI看画说画</td><td>老师拍摄学生作品，AI从构图/色彩/创意/情感4个维度给出温暖的评语建议（非打分）</td></tr>
+              <tr><td>情绪识别提醒</td><td>AI识别画作中可能的情绪信号（如朱莹宇画"火车与外出父亲"），温馨提示老师关注</td></tr>
+              <tr><td>在地化教案库</td><td>按乡村场景分类的现成教案：「四季庄稼」「家乡晚霞」「丰收红枣」「民族服饰」等</td></tr>
+              <tr><td>跨学科融合案例</td><td>展示李锋式的"语文+美术+书法"融合教法模板</td></tr>
+              <tr><td>零成本创作指南</td><td>教老师用身边材料替代：树叶拓印、石子拼画、泥土调色、红枣粘贴画等</td></tr>
+            </tbody>
+          </table>
+          <div class="highlight-box" style="margin-top:16px;">
+            <p style="font-weight:700;">技术底座</p>
+            <p>AI看画说画 / 教案生成：<strong>腾讯混元大模型</strong> + 图像理解能力</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ====== 6. 产品优先级 ====== -->
+    <section id="sec6">
+      <div class="section-title">
+        <div class="sec-num">6</div>
+        <h2>产品优先级</h2>
+      </div>
+
+      <div class="priority-grid">
+        <div class="priority-card">
+          <span class="phase-badge p1">第一期</span>
+          <h4>教师圈动态广场</h4>
+          <ul>
+            <li>建立社区，打破孤岛</li>
+          </ul>
+        </div>
+        <div class="priority-card">
+          <span class="phase-badge p1">第一期</span>
+          <h4>我的主页</h4>
+          <ul>
+            <li>先让老师用起来，展示并记录</li>
+            <li>获取被看到的可能</li>
+          </ul>
+        </div>
+        <div class="priority-card">
+          <span class="phase-badge p2">第二期</span>
+          <h4>活动功能</h4>
+          <ul>
+            <li>以赛促练，提升美育</li>
+          </ul>
+        </div>
+        <div class="priority-card">
+          <span class="phase-badge p2">第二期</span>
+          <h4>项目介绍 / 物资申请入口</h4>
+          <ul>
+            <li>打通公益项目资源</li>
+          </ul>
+        </div>
+        <div class="priority-card">
+          <span class="phase-badge p3">第三期</span>
+          <h4>在地化教案库（精选50个）</h4>
+          <ul>
+            <li>解决最核心的"不知道怎么上课"痛点</li>
+          </ul>
+        </div>
+        <div class="priority-card">
+          <span class="phase-badge p3">第三期</span>
+          <h4>AI助手 / AI教案生成</h4>
+          <ul>
+            <li>零成本创作，降低资源门槛</li>
+            <li>从"用教案"到"造教案"</li>
+          </ul>
+        </div>
+        <div class="priority-card">
+          <span class="phase-badge p3">第三期</span>
+          <h4>AI星光画廊</h4>
+          <ul>
+            <li>优质画作动起来</li>
+          </ul>
+        </div>
+        <div class="priority-card">
+          <span class="phase-badge p3">第三期</span>
+          <h4>校园作品墙（校园主页）</h4>
+          <ul>
+            <li>让孩子的画作被看见，老师有成就感</li>
+          </ul>
+        </div>
+        <div class="priority-card">
+          <span class="phase-badge p3">第三期</span>
+          <h4>名师连接</h4>
+          <ul>
+            <li>老师们最渴望的双师资源</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ====== 7. 例期产品需求文档 ====== -->
+    <section id="sec7">
+      <div class="section-title">
+        <div class="sec-num">7</div>
+        <h2>例期产品需求文档</h2>
+      </div>
+      <div class="card accent-left">
+        <p>详见 <a href="./未来美术坊_V1.1.0_产品需求.html"><strong>未来美术坊_V1.1.0_产品需求</strong></a></p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ====== 8. 竞品分析 ====== -->
+    <section id="sec8">
+      <div class="section-title">
+        <div class="sec-num">8</div>
+        <h2>竞品分析</h2>
+      </div>
+      <div class="card primary-left">
+        <p>详见秋童的竞品简报 &mdash; <a href="./daily_art_report_2026-05-09.html"><strong>未来美术坊 · 每日美育竞品简报</strong></a></p>
+      </div>
+    </section>
+
+  </div><!-- .content -->
+</main>
+
+<script>
+// Intersection Observer for active nav highlighting
+(function(){
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.toc-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+        // Also activate parent section for sub-nav items
+        if (id.startsWith('sec5')) {
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === '#sec5') link.classList.add('active');
+          });
+        }
+      }
+    });
+  }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+})();
+</script>
+
+</body>
+</html>
